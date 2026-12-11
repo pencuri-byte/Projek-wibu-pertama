@@ -1,7 +1,11 @@
 <?php 
 
 require('./jasa.php');
+require('./VirtualAccount.php');
+require('./qriss.php');
 use PBO\marketplace\jasa;
+use PBO\marketplace\qriss;
+use PBO\marketplace\vitualAccount;
 //objek
 $Produk = new jasa();
 $Produk ->setKode('P0001')->setNama('laptop')->setHarga(10000000)->setStok(5);
@@ -26,4 +30,6 @@ echo  "Pajak : ". $Produk->pajak(). "%";
 echo "<br>";
 echo "Total harga setelah pajak: " . $Produk->total();
 echo "<br>";
-echo "Metode Pembayaran ". $Produk->payment('qris');
+echo "Metode Pembayaran ". $Produk->payment(new vitualAccount());
+echo "<br>";
+echo "Metode Pembayaran ". $Produk->payment(new qriss ());
